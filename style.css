@@ -22,7 +22,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 28px;
+    width: 100%;
 }
 
 /* --- Header --- */
@@ -32,6 +33,141 @@ header {
     align-items: center;
     gap: 5px;
     text-align: center;
+}
+
+/* --- Two-column layout --- */
+#main-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* --- Algo Panel --- */
+#algo-panel {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.algo-card {
+    background: #ffffff;
+    border: 1px solid #e8e7e3;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.player-card { border-left: 3px solid #2383e2; }
+.enemy-card  { border-left: 3px solid #e03e3e; }
+
+.algo-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.algo-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.algo-card-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.algo-card-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1a1a18;
+    letter-spacing: -0.02em;
+}
+
+.algo-card-role {
+    font-size: 0.69rem;
+    color: #b5b4af;
+    font-weight: 400;
+}
+
+.algo-badge {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.player-badge { background: #e8f2ff; color: #2383e2; }
+.enemy-badge  { background: #fff0f0; color: #e03e3e; }
+
+.algo-metrics {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f0efeb;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    gap: 8px;
+}
+
+.metric + .metric {
+    border-top: 1px solid #f0efeb;
+}
+
+.metric-total {
+    background: #fafaf8;
+}
+
+.metric-label {
+    font-size: 0.71rem;
+    color: #9b9b97;
+    font-weight: 400;
+    flex: 1;
+}
+
+.metric-val {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1a1a18;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.algo-desc {
+    font-size: 0.7rem;
+    color: #b5b4af;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.algo-desc em {
+    font-style: normal;
+    color: #787774;
+    font-weight: 500;
+}
+
+/* --- Maze Panel --- */
+#maze-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
 h1 {

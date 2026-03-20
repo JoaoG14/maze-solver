@@ -45,6 +45,22 @@ function initGrid() {
     }
 }
 
+function updateAlgoPanel(frame) {
+    const { playerPos, enemyPos, playerPath, enemyPath, turn } = frame;
+
+    const playerSteps = Math.max(0, playerPath.length - 1);
+    const enemySteps  = Math.max(0, enemyPath.length - 1);
+    const h = manhattanDistance(playerPos.row, playerPos.col, EXIT_ROW, EXIT_COL);
+
+    document.getElementById('stat-player-path').textContent = playerSteps ? `${playerSteps} steps` : 'arrived';
+    document.getElementById('stat-player-g').textContent    = turn;
+    document.getElementById('stat-player-h').textContent    = h;
+    document.getElementById('stat-player-f').textContent    = turn + h;
+
+    document.getElementById('stat-enemy-path').textContent  = enemySteps ? `${enemySteps} steps` : 'caught!';
+    document.getElementById('stat-enemy-g').textContent     = turn;
+}
+
 function renderCurrentFrame() {
     const frame = state.frames[state.currentFrameIndex];
 
@@ -62,6 +78,7 @@ function renderCurrentFrame() {
     }
 
     document.getElementById('turn-counter').textContent = `Turn: ${frame.turn}`;
+    updateAlgoPanel(frame);
 }
 
 function updateButtonStates() {
