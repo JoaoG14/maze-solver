@@ -3,45 +3,48 @@
 // =============================================================================
 
 function buildInitialFrame(map, playerPos, enemyPos) {
-    const playerPath = aStarPath(map, playerPos.row, playerPos.col, EXIT_ROW, EXIT_COL);
-    const enemyPath  = bfsPath(map, enemyPos.row, enemyPos.col, playerPos.row, playerPos.col);
+    const { path: playerPath, explored: playerExplored } =
+        aStarPath(map, playerPos.row, playerPos.col, EXIT_ROW, EXIT_COL);
+    const { path: enemyPath, explored: enemyExplored } =
+        bfsPath(map, enemyPos.row, enemyPos.col, playerPos.row, playerPos.col);
 
     return {
         playerPos,
         enemyPos,
         map,
-        turn:       0,
-        playerPath: playerPath || [],
-        enemyPath:  enemyPath  || [],
+        turn:           0,
+        playerPath:     playerPath || [],
+        enemyPath:      enemyPath  || [],
+        playerExplored,
+        enemyExplored,
     };
 }
 
-// Returns the next { row, col } along a path, or stays put if no path exists.
 function getNextStep(path, currentPos) {
     if (!path || path.length < 2) return currentPos;
-    return path[1]; // path[0] is the current position, path[1] is one step forward
+    return path[1];
 }
 
-// Computes the next frame by moving both actors one step along their paths.
-// Paths are recalculated fresh each turn.
 function computeNextFrame(previousFrame) {
     const { playerPos, enemyPos, map, turn } = previousFrame;
 
-    // Compute fresh paths from current positions
-    const playerPath = aStarPath(map, playerPos.row, playerPos.col, EXIT_ROW, EXIT_COL);
-    const enemyPath  = bfsPath(map, enemyPos.row, enemyPos.col, playerPos.row, playerPos.col);
+    const { path: playerPath, explored: playerExplored } =
+        aStarPath(map, playerPos.row, playerPos.col, EXIT_ROW, EXIT_COL);
+    const { path: enemyPath, explored: enemyExplored } =
+        bfsPath(map, enemyPos.row, enemyPos.col, playerPos.row, playerPos.col);
 
-    // Move each actor one step along their path
     const newPlayerPos = getNextStep(playerPath, playerPos);
-    const newEnemyPos  = getNextStep(enemyPath, enemyPos);
+    const newEnemyPos  = getNextStep(enemyPath,  enemyPos);
 
     return {
-        playerPos:  newPlayerPos,
-        enemyPos:   newEnemyPos,
-        map:        map,
-        turn:       turn + 1,
-        playerPath: playerPath || [],
-        enemyPath:  enemyPath  || [],
+        playerPos:      newPlayerPos,
+        enemyPos:       newEnemyPos,
+        map,
+        turn:           turn + 1,
+        playerPath:     playerPath || [],
+        enemyPath:      enemyPath  || [],
+        playerExplored,
+        enemyExplored,
     };
 }
 
@@ -57,8 +60,6 @@ function checkWinLose(frame) {
     return null;
 }
 
-// Advances the game by one turn: computes next frame, appends it to history,
-// renders, and checks win/lose.
 function processTurn() {
     if (state.gameOver) return;
 
@@ -77,8 +78,6 @@ function processTurn() {
     }
 }
 
-// Advances the viewer one step: steps through existing frames if available,
-// otherwise computes a new frame.
 function advanceFrame() {
     const atEnd = state.currentFrameIndex === state.frames.length - 1;
 
@@ -100,10 +99,10 @@ function endGame(result) {
     const messageEl = document.getElementById('status-message');
 
     if (result === 'win') {
-        messageEl.textContent = 'Player escaped! You win!';
+        messageEl.textContent = 'Jogador escapou! Você venceu!';
         messageEl.className   = 'status-win';
     } else {
-        messageEl.textContent = 'Caught by the enemy. Game over!';
+        messageEl.textContent = 'Capturado pelo inimigo. Fim de jogo!';
         messageEl.className   = 'status-lose';
     }
 
@@ -129,7 +128,7 @@ function startAutoPlay() {
     }, AUTOPLAY_DELAY_MS);
 
     const btn = document.getElementById('btn-auto-play');
-    btn.innerHTML = '&#9646;&#9646; Pause';
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg> Pausar';
     btn.classList.add('active');
 }
 
@@ -140,7 +139,7 @@ function stopAutoPlay() {
     state.autoPlayInterval = null;
 
     const btn = document.getElementById('btn-auto-play');
-    btn.innerHTML = '&#9654; Auto Play';
+    btn.innerHTML = '&#9654; Jogar';
     btn.classList.remove('active');
 }
 

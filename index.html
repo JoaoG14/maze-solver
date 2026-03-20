@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maze Escape</title>
+    <title>Fuga do Labirinto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,119 +14,122 @@
 <div id="app">
 
     <header>
-        <h1>Maze Escape</h1>
-        <p class="subtitle">A* pathfinding vs BFS &mdash; watch them race</p>
+        <h1>Fuga do Labirinto</h1>
+        <p class="subtitle">A* vs BFS · veja os algoritmos em ação</p>
     </header>
 
     <div id="main-layout">
 
-        <!-- Left: Algorithm panel -->
+        <!-- Esquerda: os dois cards lado a lado -->
         <div id="algo-panel">
 
-            <div class="algo-card player-card">
-                <div class="algo-card-header">
-                    <div class="algo-avatar" style="background:#2383e2"></div>
-                    <div class="algo-card-titles">
-                        <span class="algo-card-name">A* Search</span>
-                        <span class="algo-card-role">Player &rarr; Exit</span>
-                    </div>
-                    <span class="algo-badge player-badge">A*</span>
+        <div class="algo-card player-card">
+            <div class="algo-card-header">
+                <div class="algo-avatar" style="background:#2383e2"></div>
+                <div class="algo-card-titles">
+                    <span class="algo-card-name">A* Search</span>
+                    <span class="algo-card-role">Jogador &rarr; Saída</span>
                 </div>
-
-                <div class="algo-metrics">
-                    <div class="metric">
-                        <span class="metric-label">Path to exit</span>
-                        <span class="metric-val" id="stat-player-path">—</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric-label">g(n) &mdash; turns taken</span>
-                        <span class="metric-val" id="stat-player-g">0</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric-label">h(n) &mdash; Manhattan est.</span>
-                        <span class="metric-val" id="stat-player-h">—</span>
-                    </div>
-                    <div class="metric metric-total">
-                        <span class="metric-label">f(n) &mdash; score</span>
-                        <span class="metric-val" id="stat-player-f">—</span>
-                    </div>
-                </div>
-
-                <p class="algo-desc">
-                    Scores each cell as <em>f(n) = g(n) + h(n)</em> and always expands
-                    the lowest-score cell first &mdash; guaranteeing the optimal path.
-                </p>
+                <span class="algo-badge player-badge">A*</span>
             </div>
 
-            <div class="algo-card enemy-card">
-                <div class="algo-card-header">
-                    <div class="algo-avatar" style="background:#e03e3e"></div>
-                    <div class="algo-card-titles">
-                        <span class="algo-card-name">BFS</span>
-                        <span class="algo-card-role">Enemy &rarr; Player</span>
-                    </div>
-                    <span class="algo-badge enemy-badge">BFS</span>
+            <div class="algo-metrics">
+                <div class="metric">
+                    <span class="metric-label">Caminho até a saída</span>
+                    <span class="metric-val" id="stat-player-path">·</span>
                 </div>
-
-                <div class="algo-metrics">
-                    <div class="metric">
-                        <span class="metric-label">Path to player</span>
-                        <span class="metric-val" id="stat-enemy-path">—</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric-label">Turns taken</span>
-                        <span class="metric-val" id="stat-enemy-g">0</span>
-                    </div>
+                <div class="metric">
+                    <span class="metric-label">g(n) · turnos</span>
+                    <span class="metric-val" id="stat-player-g">0</span>
                 </div>
-
-                <p class="algo-desc">
-                    Explores all neighbors layer by layer with no heuristic.
-                    Slower than A* in practice, but always finds the shortest path.
-                </p>
             </div>
 
+            <p class="algo-desc">
+                Avalia cada célula como <em>f(n) = g(n) + h(n)</em> e expande sempre
+                a de menor custo · garantindo o caminho ótimo.
+            </p>
+
+            <div class="algo-viz">
+                <span class="algo-viz-label">Exploração · mais escuro = maior prioridade</span>
+                <div class="algo-viz-wrap"><canvas id="canvas-player"></canvas></div>
+            </div>
         </div>
 
-        <!-- Right: Maze panel -->
+        <!-- Inimigo (BFS) -->
+        <div class="algo-card enemy-card">
+            <div class="algo-card-header">
+                <div class="algo-avatar" style="background:#e03e3e"></div>
+                <div class="algo-card-titles">
+                    <span class="algo-card-name">BFS</span>
+                    <span class="algo-card-role">Inimigo &rarr; Jogador</span>
+                </div>
+                <span class="algo-badge enemy-badge">BFS</span>
+            </div>
+
+            <div class="algo-metrics">
+                <div class="metric">
+                    <span class="metric-label">Caminho até o jogador</span>
+                    <span class="metric-val" id="stat-enemy-path">·</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">g(n) · turnos</span>
+                    <span class="metric-val" id="stat-enemy-g">0</span>
+                </div>
+            </div>
+
+            <p class="algo-desc">
+                Explora todos os vizinhos camada por camada, sem heurística.
+                Mais lento que o A* na prática, mas sempre encontra o caminho mais curto.
+            </p>
+
+            <div class="algo-viz">
+                <span class="algo-viz-label">Exploração · mais escuro = mais perto da origem</span>
+                <div class="algo-viz-wrap"><canvas id="canvas-enemy"></canvas></div>
+            </div>
+        </div>
+
+        </div><!-- /algo-panel -->
+
+        <!-- Labirinto -->
         <div id="maze-panel">
             <div id="status-message"></div>
             <div id="maze-grid"></div>
             <div id="legend">
                 <div class="legend-item">
                     <div class="legend-dot" style="background:#2383e2"></div>
-                    <span>Player &middot; A*</span>
+                    <span>Jogador &middot; A*</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-dot" style="background:#e03e3e"></div>
-                    <span>Enemy &middot; BFS</span>
+                    <span>Inimigo &middot; BFS</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-swatch" style="background:#0f7b6c"></div>
-                    <span>Exit</span>
+                    <span>Saída</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-swatch" style="background:#e8f2ff;border-color:rgba(35,131,226,0.18)"></div>
-                    <span>A* path</span>
+                    <div class="legend-swatch" style="background:#bfdbfe;border-color:rgba(35,131,226,0.25)"></div>
+                    <span>Caminho A*</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-swatch" style="background:#fff0f0;border-color:rgba(224,62,62,0.18)"></div>
-                    <span>BFS path</span>
+                    <div class="legend-swatch" style="background:#fecaca;border-color:rgba(224,62,62,0.25)"></div>
+                    <span>Caminho BFS</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-swatch" style="background:#f0eaff;border-color:rgba(139,92,246,0.18)"></div>
-                    <span>Shared</span>
+                    <div class="legend-swatch" style="background:#ddd6fe;border-color:rgba(139,92,246,0.25)"></div>
+                    <span>Compartilhado</span>
                 </div>
             </div>
             <div id="controls">
                 <div class="toolbar">
-                    <button id="btn-step-back">&#8592; Back</button>
-                    <button id="btn-next-turn">Next &#8594;</button>
+                    <button id="btn-step-back">&#8249; Voltar</button>
+                    <button id="btn-next-turn">Avançar &#8250;</button>
                     <div class="toolbar-sep"></div>
-                    <button id="btn-auto-play">&#9654; Play</button>
+                    <button id="btn-auto-play">&#9654; Jogar</button>
                     <div class="toolbar-sep"></div>
-                    <button id="btn-reset">&#8635; Reset</button>
+                    <button id="btn-reset">&#8635; Reiniciar</button>
                     <div class="toolbar-sep"></div>
-                    <span id="turn-counter">Turn: 0</span>
+                    <span id="turn-counter">Turno: 0</span>
                 </div>
             </div>
         </div>

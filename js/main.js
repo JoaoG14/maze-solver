@@ -53,4 +53,5 @@ function initGame() {
 }
 
 initGrid();
+initCanvases();
 initGame();

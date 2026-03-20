@@ -13,7 +13,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 48px 24px;
+    padding: 24px 24px;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -35,30 +35,30 @@ header {
     text-align: center;
 }
 
-/* --- Two-column layout --- */
+/* --- Layout: [card | card] | maze --- */
 #main-layout {
     display: flex;
-    gap: 40px;
+    gap: 28px;
     align-items: flex-start;
 }
 
-/* --- Algo Panel --- */
 #algo-panel {
-    width: 240px;
-    flex-shrink: 0;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .algo-card {
+    width: 300px;
+    flex-shrink: 0;
     background: #ffffff;
     border: 1px solid #e8e7e3;
     border-radius: 10px;
-    padding: 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .player-card { border-left: 3px solid #2383e2; }
@@ -162,6 +162,28 @@ header {
     font-weight: 500;
 }
 
+.algo-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.algo-viz-label {
+    font-size: 0.63rem;
+    font-weight: 500;
+    color: #c5c4bf;
+    letter-spacing: 0.02em;
+}
+
+.algo-viz-wrap {
+    line-height: 0;
+}
+
+canvas {
+    display: block;
+}
+
 /* --- Maze Panel --- */
 #maze-panel {
     display: flex;
@@ -253,9 +275,9 @@ h1 {
 
 /* Path cells: dot-grid texture over a tinted base.
  * 40px / 10px = 4 dots exactly → tiles perfectly across cells */
-.cell-player-path { background: #e8f2ff; }
-.cell-enemy-path  { background: #fff0f0; }
-.cell-both-path   { background: #f0eaff; }
+.cell-player-path { background: #bfdbfe; }
+.cell-enemy-path  { background: #fecaca; }
+.cell-both-path   { background: #ddd6fe; }
 
 /* Exit: gradient fill + brightness pulse */
 .cell-exit {
@@ -369,6 +391,9 @@ button {
     color: #37352f;
     transition: background 0.1s, color 0.1s;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
 button:hover:not(:disabled) {

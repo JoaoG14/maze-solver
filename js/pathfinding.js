@@ -2,9 +2,6 @@
 // --- Pathfinding: Shared Utilities ---
 // =============================================================================
 
-// Reconstructs a path from start to end using a cameFrom map.
-// cameFrom maps a position key to its parent position key (both strings).
-// The start node has no entry in cameFrom, which terminates the loop.
 function reconstructPath(cameFrom, endRow, endCol) {
     const path = [];
     let currentKey = posKey(endRow, endCol);
@@ -22,21 +19,20 @@ function reconstructPath(cameFrom, endRow, endCol) {
 // --- Pathfinding: A* (Player finds shortest path to exit) ---
 // =============================================================================
 
-// Standard A* with Manhattan distance as the heuristic.
-// Returns the full path as an array of { row, col } from start to goal,
-// or null if no path exists.
+// Returns { path, explored } where explored is a Map<posKey, fScore>
+// for every node that was fully processed. Lower f = closer to optimal.
 function aStarPath(map, startRow, startCol, goalRow, goalCol) {
     const startKey = posKey(startRow, startCol);
     const goalKey  = posKey(goalRow, goalCol);
 
     const openList = [{ row: startRow, col: startCol }];
     const inOpen   = new Set([startKey]);
-    const cameFrom = new Map();                                // key -> parent key
+    const cameFrom = new Map();
     const gScore   = new Map([[startKey, 0]]);
     const fScore   = new Map([[startKey, manhattanDistance(startRow, startCol, goalRow, goalCol)]]);
+    const explored = new Map(); // key → f score at time of processing
 
     while (openList.length > 0) {
-        // Pick the node in openList with the lowest fScore
         openList.sort((a, b) =>
             (fScore.get(posKey(a.row, a.col)) ?? Infinity) -
             (fScore.get(posKey(b.row, b.col)) ?? Infinity)
@@ -45,9 +41,10 @@ function aStarPath(map, startRow, startCol, goalRow, goalCol) {
         const current    = openList.shift();
         const currentKey = posKey(current.row, current.col);
         inOpen.delete(currentKey);
+        explored.set(currentKey, fScore.get(currentKey) ?? 0);
 
         if (currentKey === goalKey) {
-            return reconstructPath(cameFrom, goalRow, goalCol);
+            return { path: reconstructPath(cameFrom, goalRow, goalCol), explored };
         }
 
         for (const [dr, dc] of DIRECTIONS) {
@@ -73,35 +70,35 @@ function aStarPath(map, startRow, startCol, goalRow, goalCol) {
         }
     }
 
-    return null; // No path found
+    return { path: null, explored };
 }
 
 // =============================================================================
 // --- Pathfinding: BFS (Enemy finds shortest path to player) ---
 // =============================================================================
 
-// Standard BFS guarantees the shortest unweighted path.
-// Returns the full path as an array of { row, col } from start to goal,
-// or null if no path exists.
+// Returns { path, explored } where explored is a Map<posKey, level>
+// for every visited node. Level = BFS distance from the start position.
 function bfsPath(map, startRow, startCol, goalRow, goalCol) {
     const startKey = posKey(startRow, startCol);
     const goalKey  = posKey(goalRow, goalCol);
 
-    const queue    = [{ row: startRow, col: startCol }];
+    const queue    = [{ row: startRow, col: startCol, level: 0 }];
     const visited  = new Set([startKey]);
     const cameFrom = new Map();
+    const explored = new Map([[startKey, 0]]); // key → BFS level
 
     while (queue.length > 0) {
-        const current    = queue.shift();
-        const currentKey = posKey(current.row, current.col);
+        const { row, col, level } = queue.shift();
+        const currentKey = posKey(row, col);
 
         if (currentKey === goalKey) {
-            return reconstructPath(cameFrom, goalRow, goalCol);
+            return { path: reconstructPath(cameFrom, goalRow, goalCol), explored };
         }
 
         for (const [dr, dc] of DIRECTIONS) {
-            const neighborRow = current.row + dr;
-            const neighborCol = current.col + dc;
+            const neighborRow = row + dr;
+            const neighborCol = col + dc;
             const neighborKey = posKey(neighborRow, neighborCol);
 
             if (!isWalkable(map, neighborRow, neighborCol)) continue;
@@ -109,9 +106,10 @@ function bfsPath(map, startRow, startCol, goalRow, goalCol) {
 
             visited.add(neighborKey);
             cameFrom.set(neighborKey, currentKey);
-            queue.push({ row: neighborRow, col: neighborCol });
+            explored.set(neighborKey, level + 1);
+            queue.push({ row: neighborRow, col: neighborCol, level: level + 1 });
         }
     }
 
-    return null; // No path found
+    return { path: null, explored };
 }
