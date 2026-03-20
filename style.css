@@ -1,0 +1,291 @@
+/* --- Reset & Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: #f9f9f7;
+    color: #1a1a18;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- App Layout --- */
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #1a1a18;
+}
+
+.subtitle {
+    font-size: 0.73rem;
+    color: #b5b4af;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+}
+
+/* --- Status Message --- */
+#status-message {
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 12px;
+    border-radius: 20px;
+    color: #b5b4af;
+    transition: background 0.2s, color 0.2s;
+}
+
+.status-win {
+    background: #e9f5f2;
+    color: #0f7b6c;
+    font-weight: 600;
+}
+
+.status-lose {
+    background: #fef0f0;
+    color: #e03e3e;
+    font-weight: 600;
+}
+
+/* --- Maze Grid --- */
+/*
+ * Walls live at even indices (0,2,4…14), passages at odd (1,3,5…13).
+ * Track sizes mirror this: 8px for wall tracks, 40px for passage tracks.
+ * Pattern: wall, passage, wall, passage … = 8px repeat(7, 40px 8px)
+ * Total: 8×8px + 7×40px = 344px
+ */
+#maze-grid {
+    display: grid;
+    grid-template-columns: 8px repeat(7, 40px 8px);
+    grid-template-rows:    8px repeat(7, 40px 8px);
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.09),
+        0 4px 12px rgba(0, 0, 0, 0.07),
+        0 20px 48px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Cells --- */
+.cell {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Walls: thin dark slices — their narrowness IS the design */
+.cell-wall {
+    background: #1e1e1c;
+}
+
+/* Floor: clean white passage */
+.cell-floor {
+    background: #ffffff;
+}
+
+/* Path cells: dot-grid texture over a tinted base.
+ * 40px / 10px = 4 dots exactly → tiles perfectly across cells */
+.cell-player-path {
+    background:
+        radial-gradient(circle, rgba(35, 131, 226, 0.3) 1.5px, transparent 1.5px),
+        #f0f7ff;
+    background-size: 10px 10px;
+}
+
+.cell-enemy-path {
+    background: #ffe4e4;
+}
+
+.cell-both-path {
+    background:
+        radial-gradient(circle, rgba(139, 92, 246, 0.3) 1.5px, transparent 1.5px),
+        #f7f0ff;
+    background-size: 10px 10px;
+}
+
+/* Exit: solid teal */
+.cell-exit {
+    background: #0f7b6c;
+}
+
+/* Player: white passage + floating dot with triple-ring glow */
+.cell-player {
+    background: #ffffff;
+}
+
+.cell-player::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background: #2383e2;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px rgba(35, 131, 226, 0.22),
+        0 0 0 4px rgba(35, 131, 226, 0.09),
+        0 2px 14px rgba(35, 131, 226, 0.55);
+}
+
+/* Enemy: white passage + floating dot with triple-ring glow */
+.cell-enemy {
+    background: #ffffff;
+}
+
+.cell-enemy::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background: #e03e3e;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px rgba(224, 62, 62, 0.22),
+        0 0 0 4px rgba(224, 62, 62, 0.09),
+        0 2px 14px rgba(224, 62, 62, 0.55);
+}
+
+/* --- Legend --- */
+#legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.72rem;
+    color: #b5b4af;
+    letter-spacing: 0.01em;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+/* --- Controls Toolbar --- */
+#controls {
+    display: flex;
+    justify-content: center;
+}
+
+.toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    background: #ffffff;
+    border: 1px solid #e8e7e3;
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.toolbar-sep {
+    width: 1px;
+    height: 18px;
+    background: #e8e7e3;
+    margin: 0 3px;
+    flex-shrink: 0;
+}
+
+button {
+    padding: 6px 13px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: inherit;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: transparent;
+    color: #37352f;
+    transition: background 0.1s, color 0.1s;
+    white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+    background: #f1f1ef;
+}
+
+button:active:not(:disabled) {
+    background: #e9e9e6;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Primary: Next Turn */
+#btn-next-turn {
+    background: #1a1a18;
+    color: #ffffff;
+}
+
+#btn-next-turn:hover:not(:disabled) {
+    background: #2e2e2b;
+}
+
+#btn-next-turn:active:not(:disabled) {
+    background: #3d3d39;
+}
+
+/* Active: Auto Play */
+#btn-auto-play.active {
+    background: #0f7b6c;
+    color: #ffffff;
+}
+
+#btn-auto-play.active:hover:not(:disabled) {
+    background: #0d6b5e;
+}
+
+/* Turn Counter */
+#turn-counter {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #b5b4af;
+    min-width: 60px;
+    text-align: center;
+    padding: 6px 8px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}

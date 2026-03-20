@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Escape</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+    <header>
+        <h1>Maze Escape</h1>
+        <p class="subtitle">A* pathfinding vs BFS &mdash; watch them race</p>
+    </header>
+
+    <div id="status-message"></div>
+
+    <div id="maze-grid"></div>
+
+    <div id="legend">
+        <div class="legend-item">
+            <div class="legend-dot" style="background:#2383e2;box-shadow:0 0 6px rgba(35,131,226,0.5)"></div>
+            <span>Player &middot; A*</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot" style="background:#e03e3e;box-shadow:0 0 6px rgba(224,62,62,0.5)"></div>
+            <span>Enemy &middot; BFS</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-swatch" style="background:#0f7b6c"></div>
+            <span>Exit</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-swatch" style="background:#f0f7ff;border-color:rgba(35,131,226,0.18)"></div>
+            <span>A* path</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-swatch" style="background:#fff5f5;border-color:rgba(224,62,62,0.18)"></div>
+            <span>BFS path</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-swatch" style="background:#f7f0ff;border-color:rgba(139,92,246,0.18)"></div>
+            <span>Shared</span>
+        </div>
+    </div>
+
+    <div id="controls">
+        <div class="toolbar">
+            <button id="btn-step-back">&#8592; Back</button>
+            <button id="btn-next-turn">Next &#8594;</button>
+            <div class="toolbar-sep"></div>
+            <button id="btn-auto-play">&#9654; Play</button>
+            <div class="toolbar-sep"></div>
+            <button id="btn-reset">&#8635; Reset</button>
+            <div class="toolbar-sep"></div>
+            <span id="turn-counter">Turn: 0</span>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/constants.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/pathfinding.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
