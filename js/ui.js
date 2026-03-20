@@ -2,19 +2,31 @@
 // --- UI / Rendering ---
 // =============================================================================
 
-// Determines the CSS class for a single cell based on what occupies it.
-// Player and enemy take visual priority over path highlights.
+// Determines the CSS class(es) for a single cell.
+// Player/enemy carry their path class too so the path background shows through
+// under the dot, eliminating the white-strip artifact at cell boundaries.
 function getCellClass(row, col, frame, playerPathKeys, enemyPathKeys) {
     const { playerPos, enemyPos, map } = frame;
-
-    if (row === playerPos.row && col === playerPos.col) return 'cell-player';
-    if (row === enemyPos.row  && col === enemyPos.col)  return 'cell-enemy';
-    if (map[row][col] === CELL_EXIT)                    return 'cell-exit';
-    if (map[row][col] === CELL_WALL)                    return 'cell-wall';
-
-    const key      = posKey(row, col);
+    const key     = posKey(row, col);
     const onPlayer = playerPathKeys.has(key);
     const onEnemy  = enemyPathKeys.has(key);
+
+    if (row === playerPos.row && col === playerPos.col) {
+        if (onPlayer && onEnemy) return 'cell-player cell-both-path';
+        if (onEnemy)             return 'cell-player cell-enemy-path';
+        if (onPlayer)            return 'cell-player cell-player-path';
+        return 'cell-player';
+    }
+
+    if (row === enemyPos.row && col === enemyPos.col) {
+        if (onPlayer && onEnemy) return 'cell-enemy cell-both-path';
+        if (onPlayer)            return 'cell-enemy cell-player-path';
+        if (onEnemy)             return 'cell-enemy cell-enemy-path';
+        return 'cell-enemy';
+    }
+
+    if (map[row][col] === CELL_EXIT) return 'cell-exit';
+    if (map[row][col] === CELL_WALL) return 'cell-wall';
 
     if (onPlayer && onEnemy) return 'cell-both-path';
     if (onPlayer)            return 'cell-player-path';
@@ -23,22 +35,29 @@ function getCellClass(row, col, frame, playerPathKeys, enemyPathKeys) {
     return 'cell-floor';
 }
 
+// Creates the fixed pool of 225 cell divs once. Call once on page load.
+// Subsequent renders only update className — no DOM destruction/recreation.
+function initGrid() {
+    const grid = document.getElementById('maze-grid');
+    grid.innerHTML = '';
+    for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) {
+        grid.appendChild(document.createElement('div'));
+    }
+}
+
 function renderCurrentFrame() {
     const frame = state.frames[state.currentFrameIndex];
 
-    // Build sets for O(1) path membership checks
     const playerPathKeys = new Set(frame.playerPath.map(p => posKey(p.row, p.col)));
     const enemyPathKeys  = new Set(frame.enemyPath.map(p => posKey(p.row, p.col)));
 
-    const grid = document.getElementById('maze-grid');
-    grid.innerHTML = '';
-
+    // Update class names in-place — no DOM clear, no layout flash
+    const cells = document.getElementById('maze-grid').children;
+    let i = 0;
     for (let row = 0; row < GRID_SIZE; row++) {
         for (let col = 0; col < GRID_SIZE; col++) {
-            const cell      = document.createElement('div');
-            const cellClass = getCellClass(row, col, frame, playerPathKeys, enemyPathKeys);
-            cell.className  = `cell ${cellClass}`;
-            grid.appendChild(cell);
+            cells[i].className = `cell ${getCellClass(row, col, frame, playerPathKeys, enemyPathKeys)}`;
+            i++;
         }
     }
 

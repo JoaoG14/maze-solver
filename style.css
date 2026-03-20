@@ -75,16 +75,10 @@ h1 {
 }
 
 /* --- Maze Grid --- */
-/*
- * Walls live at even indices (0,2,4…14), passages at odd (1,3,5…13).
- * Track sizes mirror this: 8px for wall tracks, 40px for passage tracks.
- * Pattern: wall, passage, wall, passage … = 8px repeat(7, 40px 8px)
- * Total: 8×8px + 7×40px = 344px
- */
 #maze-grid {
     display: grid;
-    grid-template-columns: 8px repeat(7, 40px 8px);
-    grid-template-rows:    8px repeat(7, 40px 8px);
+    grid-template-columns: repeat(15, 34px);
+    grid-template-rows:    repeat(15, 34px);
     gap: 0;
     border-radius: 10px;
     overflow: hidden;
@@ -99,6 +93,7 @@ h1 {
     width: 100%;
     height: 100%;
     position: relative;
+    overflow: hidden;
 }
 
 /* Walls: thin dark slices — their narrowness IS the design */
@@ -106,68 +101,67 @@ h1 {
     background: #1e1e1c;
 }
 
-/* Floor: clean white passage */
+/* Floor: clean white passage with hairline grid border */
+.cell-floor,
+.cell-player,
+.cell-enemy,
+.cell-player-path,
+.cell-enemy-path,
+.cell-both-path {
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
 .cell-floor {
     background: #ffffff;
 }
 
 /* Path cells: dot-grid texture over a tinted base.
  * 40px / 10px = 4 dots exactly → tiles perfectly across cells */
-.cell-player-path {
-    background:
-        radial-gradient(circle, rgba(35, 131, 226, 0.3) 1.5px, transparent 1.5px),
-        #f0f7ff;
-    background-size: 10px 10px;
-}
+.cell-player-path { background: #e8f2ff; }
+.cell-enemy-path  { background: #fff0f0; }
+.cell-both-path   { background: #f0eaff; }
 
-.cell-enemy-path {
-    background: #ffe4e4;
-}
-
-.cell-both-path {
-    background:
-        radial-gradient(circle, rgba(139, 92, 246, 0.3) 1.5px, transparent 1.5px),
-        #f7f0ff;
-    background-size: 10px 10px;
-}
-
-/* Exit: solid teal */
+/* Exit: gradient fill + brightness pulse */
 .cell-exit {
-    background: #0f7b6c;
+    background: linear-gradient(135deg, #13b589 0%, #0f7b6c 100%);
+    animation: exit-pulse 2s ease-in-out infinite;
 }
 
-/* Player: white passage + floating dot with triple-ring glow */
+@keyframes exit-pulse {
+    0%, 100% { filter: brightness(1); }
+    50%       { filter: brightness(1.22); }
+}
+
+/* Player: background comes from the path class (cascade), dot fills the cell */
 .cell-player {
-    background: #ffffff;
+    background: #ffffff; /* fallback when not on any path */
 }
 
 .cell-player::after {
     content: '';
     position: absolute;
-    inset: 8px;
+    inset: 5px;
     background: #2383e2;
     border-radius: 50%;
     box-shadow:
-        0 0 0 2px rgba(35, 131, 226, 0.22),
-        0 0 0 4px rgba(35, 131, 226, 0.09),
-        0 2px 14px rgba(35, 131, 226, 0.55);
+        0 0 0 2px rgba(35, 131, 226, 0.2),
+        0 0 0 5px rgba(35, 131, 226, 0.07);
 }
 
-/* Enemy: white passage + floating dot with triple-ring glow */
+/* Enemy: background comes from the path class (cascade), dot fills the cell */
 .cell-enemy {
-    background: #ffffff;
+    background: #ffffff; /* fallback when not on any path */
 }
 
 .cell-enemy::after {
     content: '';
     position: absolute;
-    inset: 8px;
+    inset: 5px;
     background: #e03e3e;
     border-radius: 50%;
     box-shadow:
-        0 0 0 2px rgba(224, 62, 62, 0.22),
-        0 0 0 4px rgba(224, 62, 62, 0.09),
-        0 2px 14px rgba(224, 62, 62, 0.55);
+        0 0 0 2px rgba(224, 62, 62, 0.2),
+        0 0 0 5px rgba(224, 62, 62, 0.07);
 }
 
 /* --- Legend --- */

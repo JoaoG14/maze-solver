@@ -23,7 +23,7 @@ document.getElementById('btn-auto-play').addEventListener('click', () => {
 });
 
 document.getElementById('btn-reset').addEventListener('click', () => {
-    initGame();
+    initGame(); // cells already exist from initGrid(), renderCurrentFrame() updates them in-place
 });
 
 // =============================================================================
@@ -52,4 +52,5 @@ function initGame() {
     updateButtonStates();
 }
 
+initGrid();
 initGame();
