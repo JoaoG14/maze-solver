@@ -43,7 +43,8 @@ function initGame() {
 
     const map       = generateMaze();
     const playerPos = { row: PLAYER_START_ROW, col: PLAYER_START_COL };
-    const enemyPos  = findNearestFloor(map, ENEMY_START_ROW, ENEMY_START_COL);
+    const { row: eRow, col: eCol } = randomEnemyStart();
+    const enemyPos  = findNearestFloor(map, eRow, eCol);
 
     const initialFrame = buildInitialFrame(map, playerPos, enemyPos);
     state.frames.push(initialFrame);

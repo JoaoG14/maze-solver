@@ -2,17 +2,17 @@
 // --- Constants ---
 // =============================================================================
 
-const GRID_SIZE         = 15;
+const GRID_SIZE         = 21;
 const CELL_WALL         = 0;
 const CELL_FLOOR        = 1;
 const CELL_EXIT         = 2;
 
 const PLAYER_START_ROW  = 1;
 const PLAYER_START_COL  = 1;
-const EXIT_ROW          = 13;
-const EXIT_COL          = 13;
-const ENEMY_START_ROW   = 7;
-const ENEMY_START_COL   = 7;
+const EXIT_ROW          = 19;
+const EXIT_COL          = 19;
+const ENEMY_START_ROW   = 11;
+const ENEMY_START_COL   = 11;
 
 const AUTOPLAY_DELAY_MS = 500;
 

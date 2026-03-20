@@ -2,7 +2,7 @@
 // --- UI / Rendering ---
 // =============================================================================
 
-const MINI_CELL = 17; // px per cell in the algo canvas
+const MINI_CELL = 12; // px per cell in the algo canvas
 
 function getCellClass(row, col, frame, playerPathKeys, enemyPathKeys) {
     const { playerPos, enemyPos, map } = frame;

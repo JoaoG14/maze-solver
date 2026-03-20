@@ -39,6 +39,19 @@ function carveMaze(map, row, col) {
     }
 }
 
+// Returns a random passage cell (odd row + col) outside the first quadrant
+// (top-left), so the enemy never starts near the player.
+function randomEnemyStart() {
+    const oddCount = Math.floor(GRID_SIZE / 2); // odd indices per axis
+    const half     = GRID_SIZE / 2;
+    let row, col;
+    do {
+        row = Math.floor(Math.random() * oddCount) * 2 + 1;
+        col = Math.floor(Math.random() * oddCount) * 2 + 1;
+    } while (row < half && col < half);
+    return { row, col };
+}
+
 // Find the nearest floor cell to a target position using BFS.
 // Used to place the enemy on a valid cell even if the center is a wall.
 function findNearestFloor(map, targetRow, targetCol) {
